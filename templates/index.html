@@ -1,1 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page">
+        <div class="main-card">
+            <div class="left-panel">
+                <h1>👁 Eye Disease Detection</h1>
+                <p class="subtitle">
+                    Upload an OCT eye image to detect whether it belongs to CNV, DME, DRUSEN, or NORMAL class.
+                </p>
 
+                <form id="uploadForm">
+                    <div class="upload-box" id="dropArea">
+                        <input type="file" id="imageInput" name="image" accept="image/*" hidden>
+                        <div class="upload-content">
+                            <div class="upload-icon">📤</div>
+                            <h3>Drag and drop image here</h3>
+                            <p>or</p>
+                            <button type="button" id="browseBtn">Choose Image</button>
+                            <p class="small-text">Supported formats: JPG, JPEG, PNG</p>
+                        </div>
+                    </div>
+
+                    <div class="button-row">
+                        <button type="submit" class="predict-btn">Predict</button>
+                    </div>
+                </form>
+
+                <div id="messageBox" class="message-box"></div>
+
+                <div class="info-box">
+                    <h3>Class Information</h3>
+                    <ul>
+                        <li><strong>CNV:</strong> Choroidal Neovascularization</li>
+                        <li><strong>DME:</strong> Diabetic Macular Edema</li>
+                        <li><strong>DRUSEN:</strong> Drusen</li>
+                        <li><strong>NORMAL:</strong> Healthy eye image</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="preview-card">
+                    <h2>Image Preview</h2>
+                    <div class="preview-frame">
+                        <img id="previewImage" src="" alt="Uploaded Image">
+                        <div id="previewPlaceholder">No image selected</div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h2>Prediction Result</h2>
+                    <div id="resultContent" class="result-content">
+                        Upload an image and click Predict.
+                    </div>
+                </div>
+
+                <div class="explanation-card">
+                    <h2>AI Explanation</h2>
+                    <div id="explanationContent" class="explanation-content">
+                        The AI explanation will appear here after prediction.
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h2>Confidence Scores</h2>
+                    <div id="chartContainer">
+                        <p class="placeholder-text">Prediction scores will appear here.</p>
+                    </div>
+                </div>
+
+                <div class="disclaimer-card">
+                    <h2>Medical Note</h2>
+                    <div id="disclaimerContent" class="disclaimer-content">
+                        This tool is for educational and screening use only.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
